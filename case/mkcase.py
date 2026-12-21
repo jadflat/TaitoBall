@@ -6,7 +6,7 @@ import FreeCAD, Part, MeshPart
 from FreeCAD import Vector as V
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-VER = "v7"
+VER = "v8"
 L, W, WALL, FLOOR = 49.5, 33.9, 2.6, 1.6
 TOP = 19.9                       # underside of the lid
 LID = 1.6
@@ -215,7 +215,7 @@ def rrect(d, z0, z1):
     return vfillet(box(d, L - d, d, W - d, z0, z1), max(RAD - d, 1.2))
 
 
-# top: frame line, names, a marching row, and a big crab as the vent
+# top: frame line, names, a marching row, and a big crab (engraved: a through vent leaves walls too thin for a 0.4 mm nozzle)
 lid = lid.cut(rrect(3.0, ZT - CUT, ZT + 1).cut(rrect(3.7, ZT - CUT - 1, ZT + 2)))
 names = []
 for txt, size, y in (("TAITO", 9.6, 26.0), ("MiSTer", 5.2, 16.8)):
@@ -224,9 +224,9 @@ for n in names:
     lid = lid.cut(n)
 for rows, x in ((SQUID, 8.6), (CRAB, 17.7), (OCTO, 28.1), (CANNON, 39.2)):
     lid = engrave(lid, pixels(rows, .7, .7, x, 7.7, ZT - CUT, ZT + 1))
-lid = lid.cut(Part.makeCompound(pixels(CRAB, 1.25, .9, 36.6, 16.9, TOP - .1, ZT + 1)))
+lid = engrave(lid, pixels(CRAB, 1.25, 1.25, 36.6, 16.9, ZT - CUT, ZT + 1))
 # bottom: a squid as the vent, and what it is
-base = base.cut(Part.makeCompound(pixels(SQUID[::-1], 1.8, 1.25, 38.0, 21.5, -1, FLOOR + .1)))
+base = base.cut(Part.makeCompound(pixels(SQUID[::-1], 2.0, 1.2, 38.0, 21.5, -1, FLOOR + .1)))
 for txt, size, y in (("TRACKBALL", 4.8, 7.2), ("+ SPINNER", 3.4, 13.6), ("USB ADAPTER", 2.6, 18.8), (VER, 2.6, 23.4)):
     t = text(txt, size, 6.0, -y); t.rotate(V(0, 0, 0), V(1, 0, 0), 180); t.translate(V(0, 0, CUT - .1))
     base = base.cut(t.extrude(V(0, 0, -2)))

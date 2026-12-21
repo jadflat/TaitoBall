@@ -31,9 +31,10 @@ unbranded Feather copies, Arduino Uno/Nano.
 
 ## Case
 
-`case/` holds the v7 case (49.5 x 33.9 x 21.5 mm) for the RP2040-Zero as STL and
-STEP, plus the FreeCAD script that generates it. Trim pins GP9-GP13 to short
-stubs so the board fits.
+`case/` holds the v8 case (49.5 x 33.9 x 21.5 mm) for the RP2040-Zero as STL and
+STEP, plus the FreeCAD script that generates it (`FreeCADCmd mkcase.py`). Print
+the lid face down. Trim pins GP9-GP13 to short stubs so the board fits. The
+`fit` STLs are the socket end only, for a quick test print.
 
 ## Build
 
@@ -49,16 +50,44 @@ Later updates: `python tools/ctl.py boot`, then copy again.
 
 ## Controls
 
+### Button mapping
+
+| Taito controller | MiSTer sees |
+| ---------------- | ----------- |
+| Trackball | Mouse |
+| Spinner | Spinner (gamepad dial) |
+| A / B | Button 1 / 2 |
+| Credit | Select |
+| Start | Start |
+| Home (tap) | Mode |
+
+### Speed adjustment
+
 Hold **Home** and press:
 
-| Button | Action |
-| ------ | ------ |
-| A / B | Ball speed up / down (x1-x32, default x8) |
-| Credit / Start | Spinner speed up / down (25-600%, default 100%) |
+| Button | Action | Range | Default |
+| ------ | ------ | ----- | ------- |
+| A | Ball faster | x1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 20, 24, 32 | x8 |
+| B | Ball slower | | |
+| Credit | Spinner faster | 25, 50, 75, 100, 150, 200, 300, 400, 600 % | 100 % |
+| Start | Spinner slower | | |
 
-Tap Home for Mode. Hold Home to use the ball as a d-pad.
+Settings are saved 2 seconds after the last change and kept when unplugged.
+Buttons pressed with Home are not passed to the game.
 
-LED: green = connected, blue = waiting, grey flash = setting changed, red = limit reached.
+### D-pad mode
+
+Hold **Home** and roll the ball: each short roll sends one d-pad press in that
+direction. Useful for MiSTer menus and core OSDs.
+
+### Status LED
+
+| Colour | Meaning |
+| ------ | ------- |
+| Green | Controller connected |
+| Blue | Waiting for the controller |
+| Grey flash | Setting changed |
+| Red flash | Already at the lowest or highest step |
 
 ## MiSTer tips
 
@@ -73,12 +102,26 @@ video_mode=640,16,64,48,240,4,3,16,12096
 
 ## Tools
 
+`tools/ctl.py` reads and changes settings from a PC over USB (`pip install hidapi`):
+
 ```
-python tools/ctl.py              # status
-python tools/ctl.py ball N       # ball speed multiplier
-python tools/ctl.py spin N       # spinner speed in percent
-python tools/ctl.py boot         # enter flash mode
+python tools/ctl.py              # show version, connection and settings
+python tools/ctl.py ball N       # ball speed: 1 2 3 4 5 6 8 10 12 14 16 20 24 32
+python tools/ctl.py spin N       # spinner speed in %: 25 50 75 100 150 200 300 400 600
+python tools/ctl.py watch S      # show live input for S seconds
+python tools/ctl.py boot         # restart into flash mode for an update
 ```
+
+Troubleshooting:
+
+```
+python tools/ctl.py diag [S]     # USB link statistics over S seconds (default 3)
+python tools/ctl.py wire N       # host drive strength until restart: 0-3 = 2/4/8/12 mA, +4 = fast edges
+```
+
+`wiretest/` is a test firmware for new builds: it checks the D+/D- wiring and
+prints what a USB keyboard or mouse sends. `test/test_logic.c` tests the input
+logic on a PC.
 
 ## Credits
 
