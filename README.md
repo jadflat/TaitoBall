@@ -129,4 +129,12 @@ Built on [Pico-PIO-USB](https://github.com/sekigon-gonnoc/Pico-PIO-USB) (MIT,
 modified, in `lib/`), [TinyUSB](https://github.com/hathach/tinyusb) and the
 Raspberry Pi Pico SDK.
 
-© jadflat. All rights reserved.
+## Licence
+
+Non-commercial use only.
+
+- Firmware, tools and scripts: [PolyForm Noncommercial 1.0.0](LICENSE.md)
+- Case designs (`case/`) and photos (`docs/`): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
+- `lib/Pico-PIO-USB`: MIT, see its own licence file
+
+Required Notice: Copyright (c) 2026 jadflat (https://github.com/jadflat/TaitoBall)
