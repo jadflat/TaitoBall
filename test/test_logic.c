@@ -41,6 +41,9 @@ int main(void) {
     for (int i = 0; i < 100; i++, t += 10) { in(T_HOME, 0, i < 7 ? 3 : 0, 0); logic_pad(&l, &p, t); if (p.hat != 8 && was == 8) { presses++; dir = p.hat; } was = p.hat; }
     CHECK(presses == 2 && dir == 4); drain(&x, &y, &n); CHECK(!n);
     in(0, 0, 0, 0); logic_pad(&l, &p, t); CHECK(!p.buttons && p.hat == 8);
+    // d-pad still works 30 days after the last press
+    t += 30u * 86400000u; in(T_HOME, 0, 0, 0); in(T_HOME, 20, 0, 0); logic_pad(&l, &p, t); CHECK(p.hat == 2);
+    t += 1000; logic_pad(&l, &p, t); in(0, 0, 0, 0); logic_pad(&l, &p, t);
     in(T_A, 5, 5, 5); logic_unplugged(&l); CHECK(!logic_pad(&l, &p, t) && !p.buttons && p.hat == 8 && l.spin == 1);
     drain(&x, &y, &n); CHECK(!n);
     puts(bad ? "FAILED" : "all tests pass"); return bad != 0;

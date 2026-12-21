@@ -35,7 +35,7 @@ typedef struct {
     bool tapping;
     int32_t rx, ry;            // rolling while Home is held
     uint8_t hat;               // 0-7, 8 = centre
-    uint32_t hat_until, hat_next;
+    uint32_t hat_until, hat_off_at;
 } logic_t;
 
 void logic_init(logic_t *l, uint8_t ball, uint8_t spin);

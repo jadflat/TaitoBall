@@ -17,7 +17,7 @@ send = lambda c, v: h.send_feature_report(bytes([0, ord(c), v]) + bytes(61))
 if a[0] == 'ball': send('B', BALL.index(int(a[1]))); print(get(h))
 elif a[0] == 'spin': send('S', SPIN.index(int(a[1]))); print(get(h))
 elif a[0] == 'boot': send('R', ord('B'))
-elif a[0] == 'wire': send('W', int(a[1]))   # 0-3 = 2/4/8/12 mA, +4 = fast edges
+elif a[0] == 'wire': send('W', int(a[1]))   # 0-3 = 2/4/8/12 mA, +4 = fast edges, +8 = 240 MHz (default 15)
 elif a[0] == 'diag':
     def d():
         send('D', 0); b = bytes(h.get_feature_report(0, 64))[1:]

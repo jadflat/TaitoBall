@@ -116,7 +116,7 @@ Troubleshooting:
 
 ```
 python tools/ctl.py diag [S]     # USB link statistics over S seconds (default 3)
-python tools/ctl.py wire N       # host drive strength until restart: 0-3 = 2/4/8/12 mA, +4 = fast edges
+python tools/ctl.py wire N       # host pins until restart: 0-3 = 2/4/8/12 mA, +4 = fast edges, +8 = 240 MHz (default 15; the controller needs 240 MHz)
 ```
 
 `wiretest/` is a test firmware for new builds: it checks the D+/D- wiring and

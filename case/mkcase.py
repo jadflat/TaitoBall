@@ -222,11 +222,12 @@ for txt, size, y in (("TAITO", 9.6, 26.0), ("MiSTer", 5.2, 16.8)):
     t = text(txt, size, 6.0, y, "ariblk.ttf"); t.translate(V(0, 0, ZT - CUT)); names.append(t.extrude(V(0, 0, 2)))
 for n in names:
     lid = lid.cut(n)
-for rows, x in ((SQUID, 8.6), (CRAB, 17.7), (OCTO, 28.1), (CANNON, 39.2)):
-    lid = engrave(lid, pixels(rows, .7, .7, x, 7.7, ZT - CUT, ZT + 1))
-lid = engrave(lid, pixels(CRAB, 1.25, 1.25, 36.6, 16.9, ZT - CUT, ZT + 1))
+# every printed feature >= 0.9 mm: two lines of a 0.4 mm nozzle
+for rows, x in ((SQUID, 10.0), (CRAB, 22.5), (OCTO, 36.0)):
+    lid = engrave(lid, pixels(rows, .9, .9, x, 8.3, ZT - CUT, ZT + 1))
+lid = engrave(lid, pixels(CRAB, 1.0, 1.0, 36.6, 16.9, ZT - CUT, ZT + 1))
 # bottom: a squid as the vent, and what it is
-base = base.cut(Part.makeCompound(pixels(SQUID[::-1], 2.0, 1.2, 38.0, 21.5, -1, FLOOR + .1)))
+base = base.cut(Part.makeCompound(pixels(SQUID[::-1], 2.1, 1.2, 38.0, 21.5, -1, FLOOR + .1)))
 for txt, size, y in (("TRACKBALL", 4.8, 7.2), ("+ SPINNER", 3.4, 13.6), ("USB ADAPTER", 2.6, 18.8), (VER, 2.6, 23.4)):
     t = text(txt, size, 6.0, -y); t.rotate(V(0, 0, 0), V(1, 0, 0), 180); t.translate(V(0, 0, CUT - .1))
     base = base.cut(t.extrude(V(0, 0, -2)))

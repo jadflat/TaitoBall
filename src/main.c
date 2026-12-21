@@ -121,7 +121,12 @@ static void __no_inline_not_in_flash_func(led_bits)(uint32_t v) {
 }
 static void led_show(uint32_t rgb) {
     static uint32_t last = 0xFF000000u;
-    if (rgb != last) { last = rgb; led_bits(rgb); }
+    if (rgb == last) return;
+    last = rgb;
+#ifdef BOARD_FEATHER    // the Feather's NeoPixel takes green first
+    rgb = (rgb >> 8 & 0xFF00) | (rgb << 8 & 0xFF0000) | (rgb & 0xFF);
+#endif
+    led_bits(rgb);
 }
 
 // ---- core 0 -------------------------------------------------------------------
@@ -241,7 +246,8 @@ int main(void) {
             }
         }
         // green = controller found, blue = waiting for it
-        led_show((int32_t)(flash_until - now) > 0 ? flash_col : taito_dev ? 0x001000 : 0x000010);
+        if (flash_until && (int32_t)(now - flash_until) >= 0) flash_until = 0;
+        led_show(flash_until ? flash_col : taito_dev ? 0x001000 : 0x000010);
         if (boot_at && (int32_t)(now - boot_at) >= 0) reset_usb_boot(0, 0);
     }
 }

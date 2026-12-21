@@ -81,8 +81,8 @@ bool logic_pad(logic_t *l, pad_rep_t *o, uint32_t now) {
         else l->tapping = false;
     }
 
-    if (l->hat != 8 && (int32_t)(now - l->hat_until) >= 0) { l->hat = 8; l->hat_next = now + HAT_OFF_MS; }
-    if ((l->taito & T_HOME) && l->hat == 8 && (int32_t)(now - l->hat_next) >= 0) {
+    if (l->hat != 8 && (int32_t)(now - l->hat_until) >= 0) { l->hat = 8; l->hat_off_at = now; }
+    if ((l->taito & T_HOME) && l->hat == 8 && now - l->hat_off_at >= HAT_OFF_MS) {
         bool horiz = mag(l->rx) > mag(l->ry);
         int32_t v = horiz ? l->rx : l->ry;
         if (mag(v) >= ROLL_STEP) {
