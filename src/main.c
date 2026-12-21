@@ -256,10 +256,11 @@ int main(void) {
         if (tud_hid_n_ready(1)) {
             pad_rep_t r;
             bool dial = logic_pad(&l, &r, now);
+            r.dial = (int8_t)-r.dial;   // clockwise = positive, on the dial and the PC mouse alike
             if (dial || r.buttons != sent.buttons || r.hat != sent.hat) {
                 tud_hid_n_report(1, 0, &r, sizeof r);
                 out_w += r.dial;
-                pc_x -= r.dial;   // PC mouse X runs the other way to the MiSTer dial
+                pc_x += r.dial;
                 sent = r;
             }
         }
