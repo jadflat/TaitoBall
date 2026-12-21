@@ -19,7 +19,7 @@ Taito Paddle & Trackball controller
         |
    USB-A socket
         |
-   RP2040-Zero
+   RP2040 board (Feather USB Host, or RP2040-Zero)
         |
    USB-C cable
         |
@@ -32,10 +32,23 @@ Firmware version: 0.5. Case version: v7.
 
 ## Which board to get
 
-**Get: Waveshare RP2040-Zero, the version with pre-soldered header pins.**
-Buy the genuine Waveshare board. This is what the firmware and the case are
-built for: the build sets the board to `waveshare_rp2040_zero`, and the status
-light is the on-board LED on GP16.
+**Get: Adafruit Feather RP2040 with USB Type A Host (product 5723).**
+Everything is on the board: the USB-A socket for the Taito controller and the
+USB-C port for the MiSTer. No wiring, no soldering. Buy it from Adafruit or a
+listed reseller (for example Core Electronics, Pimoroni, The Pi Hut).
+
+Build the firmware for it with `-DBOARD=feather` (see Build and flash). That
+build uses the board's own pins: host D+ GP16, D- GP17, the 5V switch for the
+USB-A port on GP18, and the NeoPixel on GP21 (power GP20).
+
+Not yet tried on hardware: the Feather build compiles, but it has not been run
+with the Taito controller. The v7 case is made for the RP2040-Zero and does not
+fit the Feather.
+
+**Or: Waveshare RP2040-Zero, and add the USB socket yourself.**
+This is the tested setup and the one the v7 case is made for (the default
+build, `-DBOARD=zero`). Get the version with pre-soldered header pins, and the
+genuine Waveshare board.
 
 You also need:
 
@@ -54,11 +67,9 @@ Wiring:
 Optional: a 15 kOhm pull-down from D+ to GND and from D- to GND, if the
 controller is not detected reliably.
 
-**Also works, with changes:** Raspberry Pi Pico, Pico W and Pico 2. Use VBUS
-(pin 40), GND (pin 38), GP2 (pin 4) and GP3 (pin 5). The pins and the case are
-different, so expect to change both. The Adafruit Feather RP2040 USB Host is a
-one-piece option, but it is untested here and its host port uses other pins, so
-the firmware needs a pin change.
+**Also works, with changes:** Raspberry Pi Pico, Pico W and Pico 2, wired like
+the RP2040-Zero: VBUS (pin 40), GND (pin 38), GP2 (pin 4) and GP3 (pin 5). The
+status light and the case differ.
 
 **Avoid:**
 
@@ -68,11 +79,12 @@ the firmware needs a pin change.
 - Waveshare RP2350-USB-A and its Amazon lookalikes (for example "Cryfokt
   RP2350"). Resistor R13 stops many devices working on its USB-A host port
   unless the board is modified.
-- AliExpress "Feather RP2040 USB Host" listings with the wrong branding.
+- AliExpress "Feather RP2040 USB Host" copies with the wrong branding. Buy the
+  real Adafruit board.
 - A plain Arduino Uno or Nano.
 - Bluetooth setups. They need extra power and add lag.
 
-## Wiring and case
+## Wiring and case (RP2040-Zero)
 
 The case is v7: 49.5 x 33.9 x 21.5 mm, two half shells that snap together, with
 press tabs for BOOT and RESET. The RP2040-Zero stands on its long edge, with the
@@ -87,9 +99,12 @@ files are in `case/`. Older case versions are in `case/v1` to `case/v6`.
 You need the Pico SDK, CMake and Ninja.
 
 ```
-cmake -S src -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake -S src -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBOARD=feather
 cmake --build build
 ```
+
+Use `-DBOARD=feather` for the Feather RP2040 USB Host and `-DBOARD=zero` (the
+default) for the RP2040-Zero. If you change board, delete `build` first.
 
 To install:
 
@@ -99,6 +114,7 @@ To install:
 `flash.sh` does the build and the load for you. It needs picotool: set
 `PICOTOOL` to its path if it is not on the PATH, and `PICO_ENV` to a script that
 sets `PICO_SDK_PATH` and the compiler PATH, if your shell does not already.
+Set `BOARD=feather` for the Feather (default `zero`).
 
 After the first install, `python tools/ctl.py boot` puts the board back into
 flash mode without touching the buttons.

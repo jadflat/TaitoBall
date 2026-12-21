@@ -19,8 +19,15 @@
 #include "tusb.h"
 #include "logic.h"
 
+#ifdef BOARD_FEATHER    // Feather RP2040 USB Host: host D+ GP16/D- GP17, 5V switch GP18, NeoPixel GP21 (power GP20)
+#define DP 16
+#define LED 21
+#define LED_PWR 20
+#define VBUS_EN 18
+#else
 #define DP 2
 #define LED 16
+#endif
 enum { M_REPORT, M_ON, M_OFF };
 typedef struct { uint8_t kind, r[5]; } msg_t;
 static queue_t q;                       // core 1 -> core 0
@@ -181,6 +188,10 @@ int main(void) {
     set_sys_clock_khz(w & 8 ? 240000 : 120000, true);
     fast = w & 8 ? 2 : 1;
     gpio_init(LED); gpio_set_dir(LED, GPIO_OUT);
+#ifdef BOARD_FEATHER
+    gpio_init(LED_PWR); gpio_set_dir(LED_PWR, GPIO_OUT); gpio_put(LED_PWR, 1);
+    gpio_init(VBUS_EN); gpio_set_dir(VBUS_EN, GPIO_OUT); gpio_put(VBUS_EN, 1);   // 5V to the USB-A port
+#endif
     uint8_t ball, spin;
     settings_load(&ball, &spin);
     logic_init(&l, ball, spin);
