@@ -39,7 +39,7 @@ uint8_t const *tud_hid_descriptor_report_cb(uint8_t i) {
 
 static const tusb_desc_device_t dev = {
     .bLength = sizeof(dev), .bDescriptorType = TUSB_DESC_DEVICE, .bcdUSB = 0x0200,
-    .bMaxPacketSize0 = 64, .idVendor = 0x1209, .idProduct = 0x0001, .bcdDevice = 0x0007,
+    .bMaxPacketSize0 = 64, .idVendor = 0x1209, .idProduct = 0x0001, .bcdDevice = 0x0008,
     .iManufacturer = 1, .iProduct = 2, .iSerialNumber = 3, .bNumConfigurations = 1};
 static const uint8_t cfg[] = {
     TUD_CONFIG_DESCRIPTOR(1, 4, 0, TUD_CONFIG_DESC_LEN + 4 * TUD_HID_DESC_LEN, 0, 500),

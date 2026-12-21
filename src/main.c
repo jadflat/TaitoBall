@@ -259,7 +259,7 @@ int main(void) {
             if (dial || r.buttons != sent.buttons || r.hat != sent.hat) {
                 tud_hid_n_report(1, 0, &r, sizeof r);
                 out_w += r.dial;
-                pc_x += r.dial;
+                pc_x -= r.dial;   // PC mouse X runs the other way to the MiSTer dial
                 sent = r;
             }
         }
