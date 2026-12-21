@@ -5,6 +5,7 @@ USB adapter for the Taito Egret II mini Paddle & Trackball controller on MiSTer 
 ![TaitoBall with the Taito controller](docs/setup.jpg)
 
 - Trackball as a mouse, spinner as a MiSTer spinner, buttons as a gamepad
+- On a PC the spinner is also a second mouse (X axis), for MAME and other emulators
 - Adjustable ball and spinner speed, saved on the adapter
 - Works in any core without remapping
 
@@ -54,14 +55,14 @@ Later updates: `python tools/ctl.py boot`, then copy again.
 
 ### Button mapping
 
-| Taito controller | MiSTer sees |
-| ---------------- | ----------- |
-| Trackball | Mouse |
-| Spinner | Spinner (gamepad dial) |
-| A / B | Button 1 / 2 |
-| Credit | Select |
-| Start | Start |
-| Home (tap) | Mode |
+| Taito controller | MiSTer sees | PC sees |
+| ---------------- | ----------- | ------- |
+| Trackball | Mouse | Mouse 1 |
+| Spinner | Spinner (gamepad dial) | Mouse 2, X axis (and gamepad dial) |
+| A / B | Button 1 / 2 | Button 1 / 2 |
+| Credit | Select | Button 11 |
+| Start | Start | Button 12 |
+| Home (tap) | Mode | Button 13 |
 
 ### Speed adjustment
 

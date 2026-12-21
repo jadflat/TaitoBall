@@ -147,7 +147,7 @@ static void led_show(uint32_t rgb) {
 // ---- core 0 -------------------------------------------------------------------
 static logic_t l;
 static uint8_t last_r[5];
-static int32_t in_x, in_y, in_w, out_x, out_y, out_w;
+static int32_t in_x, in_y, in_w, out_x, out_y, out_w, pc_x;
 static int save_rc = 1;
 static uint32_t boot_at;
 extern volatile uint32_t tb_diag[8];    // lib/Pico-PIO-USB, pio_usb_host.c
@@ -259,8 +259,15 @@ int main(void) {
             if (dial || r.buttons != sent.buttons || r.hat != sent.hat) {
                 tud_hid_n_report(1, 0, &r, sizeof r);
                 out_w += r.dial;
+                pc_x += r.dial;
                 sent = r;
             }
+        }
+        if (pc_x && tud_hid_n_ready(3)) {   // spinner as mouse X, for PCs
+            int8_t x = (int8_t)(pc_x > 127 ? 127 : pc_x < -127 ? -127 : pc_x);
+            uint8_t rep[3] = {0, (uint8_t)x, 0};   // buttons, X, Y
+            tud_hid_n_report(3, 0, rep, sizeof rep);
+            pc_x -= x;
         }
         // green = controller found, blue = waiting for it
         if (flash_until && (int32_t)(now - flash_until) >= 0) flash_until = 0;
