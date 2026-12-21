@@ -24,6 +24,12 @@
 #define LED 21
 #define LED_PWR 20
 #define VBUS_EN 18
+#elif defined(BOARD_PICO)   // Raspberry Pi Pico: socket on GP2/GP3 like the Zero, plain LED on GP25
+#define DP 2
+#define LED 25
+#define LED_PLAIN
+#elif defined(BOARD_PICOW)  // Pico W: socket on GP2/GP3; its LED hangs off the radio chip, so no light
+#define DP 2
 #else
 #define DP 2
 #define LED 16
@@ -108,6 +114,14 @@ static int settings_save(uint8_t ball, uint8_t spin) {
 
 // ---- the light (WS2812 on GP16; R and B at equal levels, see led_show) --------
 static uint32_t fast = 1;             // 1 = 120 MHz, 2 = 240 MHz
+#if defined(LED_PLAIN)
+// one plain LED: on = controller found, slow blink = waiting, off = a flash
+static void led_show(uint32_t rgb) {
+    gpio_put(LED, rgb == 0x001000 || (rgb == 0x000010 && (time_us_32() >> 19 & 1)));
+}
+#elif !defined(LED)
+static void led_show(uint32_t rgb) { (void)rgb; }
+#else
 static void __no_inline_not_in_flash_func(led_bits)(uint32_t v) {
     uint32_t f = save_and_disable_interrupts();
     for (int i = 23; i >= 0; i--) {         // 120 MHz: 0.35/0.9 us or 0.8/0.45 us
@@ -128,6 +142,7 @@ static void led_show(uint32_t rgb) {
 #endif
     led_bits(rgb);
 }
+#endif
 
 // ---- core 0 -------------------------------------------------------------------
 static logic_t l;
@@ -192,7 +207,9 @@ int main(void) {
     sleep_ms(2);
     set_sys_clock_khz(w & 8 ? 240000 : 120000, true);
     fast = w & 8 ? 2 : 1;
+#ifdef LED
     gpio_init(LED); gpio_set_dir(LED, GPIO_OUT);
+#endif
 #ifdef BOARD_FEATHER
     gpio_init(LED_PWR); gpio_set_dir(LED_PWR, GPIO_OUT); gpio_put(LED_PWR, 1);
     gpio_init(VBUS_EN); gpio_set_dir(VBUS_EN, GPIO_OUT); gpio_put(VBUS_EN, 1);   // 5V to the USB-A port

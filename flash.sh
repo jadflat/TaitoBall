@@ -1,7 +1,7 @@
 #!/bin/sh
 # Build, put the board in BOOTSEL over USB, load, show status.
 # PICO_ENV: optional script that sets PICO_SDK_PATH and the toolchain PATH.
-# BOARD: zero (default) or feather.
+# BOARD: zero (default), feather, pico or picow.
 # PICOTOOL: picotool to use (default: picotool on the PATH).
 cd "$(dirname "$0")"
 [ -n "$PICO_ENV" ] && . "$PICO_ENV"

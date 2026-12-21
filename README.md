@@ -14,12 +14,14 @@ USB adapter for the Taito Egret II mini Paddle & Trackball controller on MiSTer 
 | ----- | ----- |
 | **Adafruit Feather RP2040 USB Host** (#5723) | USB-A and USB-C built in, no wiring. Build with `-DBOARD=feather`. Untested. |
 | **Waveshare RP2040-Zero** + USB-A screw-terminal socket | Wired by hand, fits the printed case. Default build. |
+| Raspberry Pi Pico + USB-A socket | Same wiring (VBUS for 5V). LED on = controller found, slow blink = waiting. `-DBOARD=pico`. Untested. |
+| Raspberry Pi Pico W + USB-A socket | Same wiring, no status light. `-DBOARD=picow`. Untested. |
 
 RP2040-Zero wiring:
 
-| USB-A socket | RP2040-Zero |
+| USB-A socket | RP2040-Zero / Pico |
 | ------------ | ----------- |
-| V+  | 5V  |
+| V+  | 5V (Pico: VBUS) |
 | D+  | GP2 |
 | D-  | GP3 |
 | GND | GND |
